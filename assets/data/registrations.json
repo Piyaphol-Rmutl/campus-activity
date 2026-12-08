@@ -1,0 +1,6 @@
+[
+  {"activityId": "a01", "studentId": "66543206012-3", "registeredAt": "2026-10-20T10:00:00", "status": "checkedIn", "checkedInAt": "2026-11-02T08:20:00"},
+  {"activityId": "a02", "studentId": "66543206012-3", "registeredAt": "2026-10-25T19:30:00", "status": "checkedIn", "checkedInAt": "2026-11-08T06:55:00"},
+  {"activityId": "a03", "studentId": "66543206012-3", "registeredAt": "2026-11-10T12:00:00"},
+  {"activityId": "a04", "studentId": "66543206025-5", "registeredAt": "2026-11-11T09:00:00", "status": "cancelled"}
+]

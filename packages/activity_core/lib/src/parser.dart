@@ -4,9 +4,13 @@ import 'activity.dart';
 import 'registration.dart';
 import 'student.dart';
 
-// TODO(w02): แปลงข้อความ JSON (อาร์เรย์) เป็นรายการกิจกรรม
-List<Activity> parseActivities(String jsonText) =>
-    throw UnimplementedError('TODO(w02)');
+List<Activity> parseActivities(String jsonText) {
+  final list = jsonDecode(jsonText) as List<dynamic>;
+  return [
+    for (final item in list)
+      Activity.fromJson(item as Map<String, dynamic>),
+  ];
+}
 
 /// แปลง CSV ที่มีบรรทัดหัวตาราง ข้ามบรรทัดว่าง
 List<Student> parseStudents(String csvText) => csvText

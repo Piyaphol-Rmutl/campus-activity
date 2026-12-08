@@ -50,17 +50,26 @@ class Activity {
   final double? latitude;
   final double? longitude;
 
-  // TODO(w02): เขียน seatsLeft และ isFull
   /// จำนวนที่นั่งที่เหลือ (ไม่ติดลบ)
-  int get seatsLeft => throw UnimplementedError('TODO(w02)');
+  int get seatsLeft =>
+      capacity - enrolled < 0 ? 0 : capacity - enrolled;
 
-  bool get isFull => throw UnimplementedError('TODO(w02)');
+  bool get isFull => seatsLeft == 0;
 
-  // TODO(w02): เขียน Activity.fromJson
   factory Activity.fromJson(Map<String, dynamic> json) {
-    // ใช้ json['id'] as String, DateTime.parse, ActivityCategory.fromName
-    // ฟิลด์ที่อาจไม่มี: enrolled (0), description (''), lat/lng (null)
-    throw UnimplementedError('TODO(w02)');
+    return Activity(
+      id: json['id'] as String,
+      title: json['title'] as String,
+      category: ActivityCategory.fromName(json['category'] as String),
+      venue: json['venue'] as String,
+      start: DateTime.parse(json['start'] as String),
+      hours: json['hours'] as int,
+      capacity: json['capacity'] as int,
+      enrolled: json['enrolled'] as int? ?? 0,
+      description: json['description'] as String? ?? '',
+      latitude: (json['lat'] as num?)?.toDouble(),
+      longitude: (json['lng'] as num?)?.toDouble(),
+    );
   }
 
   Map<String, dynamic> toJson() => {

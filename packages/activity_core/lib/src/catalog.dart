@@ -2,13 +2,19 @@ import 'activity.dart';
 
 /// ฟังก์ชันจัดการรายการกิจกรรมด้วยคอลเลกชัน
 extension ActivityCatalog on Iterable<Activity> {
-  // TODO(w02): ค้นหาจากชื่อหรือสถานที่ (ไม่สนตัวพิมพ์เล็ก/ใหญ่)
-  List<Activity> search(String query) =>
-      throw UnimplementedError('TODO(w02)');
+  List<Activity> search(String query) {
+    final q = query.trim().toLowerCase();
+    if (q.isEmpty) return toList();
+    return where(
+      (a) =>
+          a.title.toLowerCase().contains(q) ||
+          a.venue.toLowerCase().contains(q),
+    ).toList();
+  }
 
-  // TODO(w02): กิจกรรมที่ยังไม่เริ่ม เรียงจากใกล้ที่สุด
   List<Activity> upcoming(DateTime now) =>
-      throw UnimplementedError('TODO(w02)');
+      where((a) => a.start.isAfter(now)).toList()
+        ..sort((a, b) => a.start.compareTo(b.start));
 
   /// จัดกลุ่มตามประเภท
   Map<ActivityCategory, List<Activity>> groupByCategory() {

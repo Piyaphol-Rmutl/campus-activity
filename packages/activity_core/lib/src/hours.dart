@@ -26,12 +26,34 @@ class HoursSummary {
       earned >= required ? 1.0 : earned / required;
 }
 
-// TODO(w02): คำนวณชั่วโมงจากการลงทะเบียน
 HoursSummary summarizeHours(
   Iterable<Registration> registrations,
   Iterable<Activity> activities,
 ) {
-  // checkedIn -> earned และ byCategory, registered -> pending
-  // cancelled และกิจกรรมที่หาไม่พบ -> ไม่นับ
-  throw UnimplementedError('TODO(w02)');
+  final byId = {for (final a in activities) a.id: a};
+  var earned = 0;
+  var pending = 0;
+  final byCategory = <ActivityCategory, int>{};
+  for (final r in registrations) {
+    final activity = byId[r.activityId];
+    if (activity == null) continue;
+    switch (r.status) {
+      case RegistrationStatus.checkedIn:
+        earned += activity.hours;
+        byCategory.update(
+          activity.category,
+          (h) => h + activity.hours,
+          ifAbsent: () => activity.hours,
+        );
+      case RegistrationStatus.registered:
+        pending += activity.hours;
+      case RegistrationStatus.cancelled:
+        break;
+    }
+  }
+  return HoursSummary(
+    earned: earned,
+    pending: pending,
+    byCategory: byCategory,
+  );
 }

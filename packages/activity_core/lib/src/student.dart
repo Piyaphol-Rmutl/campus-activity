@@ -19,10 +19,18 @@ class Student {
   /// ข้อความติดต่อ ใช้ค่าแทนเมื่อไม่มีอีเมล
   String get contact => email ?? 'ไม่ระบุอีเมล';
 
-  // TODO(w02): แปลงหนึ่งบรรทัด CSV "id,name,major,year,email"
   factory Student.fromCsv(String line) {
-    // ตัดช่องว่างทุกคอลัมน์, น้อยกว่า 4 คอลัมน์ให้โยน FormatException
-    // อีเมลว่างให้เป็น null
-    throw UnimplementedError('TODO(w02)');
+    final cols = line.split(',').map((c) => c.trim()).toList();
+    if (cols.length < 4) {
+      throw FormatException('bad student row: $line');
+    }
+    final email = cols.length > 4 ? cols[4] : '';
+    return Student(
+      id: cols[0],
+      name: cols[1],
+      major: cols[2],
+      year: int.parse(cols[3]),
+      email: email.isEmpty ? null : email,
+    );
   }
 }
