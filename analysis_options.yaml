@@ -1,0 +1,20 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - packages/**
+    - android/**
+    - ios/**
+  errors:
+    # Flutter 3.47+ ประกาศเลิกใช้ package:flutter/material.dart (ให้ใช้ material_ui แทน)
+    # เอกสารรายวิชายังสอนด้วย material.dart จึงปิดคำเตือนนี้ไว้ ห้ามกด Apply ใน Refactor Preview
+    deprecated_member_use: ignore
+
+formatter:
+  page_width: 72
+
+linter:
+  rules:
+    prefer_const_constructors: true
+    prefer_single_quotes: true
